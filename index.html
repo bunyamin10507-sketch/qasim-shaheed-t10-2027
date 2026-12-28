@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10233d">
+<title>Qasim Shaheed T10 League 2027</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="brand-mark">QS</div><div><strong>QASIM SHAHEED</strong><small>T10 CRICKET LEAGUE · 2027</small></div></div>
+  <div class="top-actions"><span id="connection" class="pill">LOCAL DEMO</span><span id="roleBadge" class="pill">PUBLIC VIEW</span><button class="ghost" id="loginBtn">Scorer Login</button><button class="ghost" id="logoutBtn" hidden>Logout</button><button class="ghost" id="installBtn" hidden>Install App</button></div>
+</header>
+<nav class="tabs">
+  <button class="tab active" data-view="live">Live Centre</button>
+  <button class="tab" data-view="scorer" id="scorerTab" hidden>Scorer Desk</button>
+  <button class="tab" data-view="teams">Teams & Players</button>
+  <button class="tab" data-view="fixtures">Fixtures</button>
+  <button class="tab" data-view="points">Points Table</button>
+  <button class="tab" data-view="settings">Settings</button>
+</nav>
+<main>
+  <section id="view-login" class="view">
+    <div class="section-head"><div><span class="eyebrow">RESTRICTED ACCESS</span><h1>Organizer Login</h1><p>Only approved tournament administrators and scorers can update match data.</p></div></div>
+    <div class="panel login-panel">
+      <div class="form-grid two-col">
+        <label>Email address<input id="loginEmail" type="email" autocomplete="username" placeholder="scorer@example.com"></label>
+        <label>Password<input id="loginPassword" type="password" autocomplete="current-password" placeholder="Your password"></label>
+      </div>
+      <div class="action-row"><button id="doLoginBtn" class="primary">Sign In</button><button id="cancelLoginBtn" class="secondary">Back to Live Scores</button></div>
+      <p id="loginMessage" class="hint">Public visitors do not need an account. Accounts must be created by the tournament administrator in Firebase Authentication, and their role must be assigned securely in Firestore.</p>
+    </div>
+  </section>
+  <section id="view-live" class="view active">
+    <div class="section-head"><div><span class="eyebrow">OFFICIAL MATCH CENTRE</span><h1>Live Score</h1><p>Follow every run, wicket and match result.</p></div><span class="live-dot">● LIVE CENTRE</span></div>
+    <div class="score-hero">
+      <div class="match-meta"><span id="live-stage">GROUP STAGE · MATCH 01</span><span id="live-status" class="status">UPCOMING</span></div>
+      <div class="teams-score">
+        <div class="team-block"><div class="team-badge" id="live-badge-a">A1</div><h2 id="live-team-a">Team A1</h2><div class="big-score" id="live-score-a">0/0</div><small id="live-overs-a">0.0 overs</small></div>
+        <div class="versus">VS</div>
+        <div class="team-block"><div class="team-badge" id="live-badge-b">B1</div><h2 id="live-team-b">Team B1</h2><div class="big-score" id="live-score-b">0/0</div><small id="live-overs-b">Yet to bat</small></div>
+      </div>
+      <div class="score-footer"><span id="live-target">Target: —</span><span id="live-runrate">Run Rate: 0.00</span><span id="live-need">Required: —</span></div>
+    </div>
+    <div class="grid two">
+      <article class="panel"><div class="panel-title"><h3>Recent Deliveries</h3><span class="muted">Last 12 balls</span></div><div id="recent-balls" class="balls"><span class="muted">No deliveries recorded yet.</span></div></article>
+      <article class="panel"><div class="panel-title"><h3>Match Information</h3><span class="muted">Season 02</span></div><div class="info-list"><div><span>Venue</span><strong id="live-venue">To be confirmed</strong></div><div><span>Overs per innings</span><strong>10</strong></div><div><span>Scoring mode</span><strong>Manual · Ball by ball</strong></div><div><span>Last updated</span><strong id="updated-at">Not started</strong></div></div></article>
+    </div>
+    <div class="panel"><div class="panel-title"><h3>Quick Tournament Links</h3></div><div class="quick-links"><button data-goto="fixtures">View Fixtures</button><button data-goto="points">Points Table</button><button data-goto="teams">Teams & Players</button></div></div>
+  </section>
+
+  <section id="view-scorer" class="view">
+    <div class="section-head"><div><span class="eyebrow">OFFICIAL SCORER ACCESS</span><h1>Scorer Desk</h1><p>Record each delivery. Changes update the live centre.</p></div><span class="pill gold-pill">ADMIN / SCORER</span></div>
+    <div class="panel">
+      <div class="form-grid">
+        <label>Match<select id="matchSelect"></select></label>
+        <label>Batting team<select id="battingTeam"><option value="a">Team A</option><option value="b">Team B</option></select></label>
+        <label>Striker<input id="striker" value="Batsman 1" maxlength="40"></label>
+        <label>Non-striker<input id="nonStriker" value="Batsman 2" maxlength="40"></label>
+        <label>Bowler<input id="bowler" value="Bowler 1" maxlength="40"></label>
+        <label>Innings<select id="innings"><option value="1">First innings</option><option value="2">Second innings</option></select></label>
+      </div>
+      <div class="score-strip"><div><small>TEAM SCORE</small><strong id="desk-score">0/0</strong></div><div><small>OVERS</small><strong id="desk-overs">0.0</strong></div><div><small>THIS OVER</small><strong id="desk-over-runs">0 runs</strong></div><div><small>CRR</small><strong id="desk-crr">0.00</strong></div></div>
+      <h3 class="subheading">Runs</h3>
+      <div class="run-buttons">
+        <button data-ball="0">0</button><button data-ball="1">1</button><button data-ball="2">2</button><button data-ball="3">3</button><button class="boundary" data-ball="4">4</button><button class="boundary" data-ball="6">6</button>
+      </div>
+      <h3 class="subheading">Extras & Wickets</h3>
+      <div class="run-buttons extras">
+        <button data-ball="WD">Wide</button><button data-ball="NB">No Ball</button><button data-ball="B">Bye</button><button data-ball="LB">Leg Bye</button><button class="wicket" data-ball="W">Wicket</button>
+      </div>
+      <div class="action-row"><button id="undoBtn" class="secondary">↶ Undo Last Ball</button><button id="endInningsBtn" class="secondary">End Innings</button><button id="finishMatchBtn" class="danger">Finish Match</button></div>
+      <p class="hint">Demo scoring rule: Wide and No Ball add one extra and do not count as legal balls. Bye and Leg Bye count as legal balls. For a wicket, use the Wicket button. Advanced dismissal types and batter strike rotation can be added in the next build.</p>
+    </div>
+    <div class="panel"><div class="panel-title"><h3>Delivery Log</h3><button id="clearLogBtn" class="text-button">Clear demo match</button></div><div id="deliveryLog" class="log-list"><p class="muted">No deliveries yet.</p></div></div>
+  </section>
+
+  <section id="view-teams" class="view">
+    <div class="section-head"><div><span class="eyebrow">SEASON 02</span><h1>Teams & Players</h1><p>Update team names and squad details.</p></div></div>
+    <div class="panel"><div class="panel-title"><h3>Team Directory</h3><button id="saveTeamsBtn" class="primary small">Save Teams</button></div><div id="teamEditor" class="team-editor"></div></div>
+  </section>
+
+  <section id="view-fixtures" class="view">
+    <div class="section-head"><div><span class="eyebrow">15 MATCHES · 8 TEAMS</span><h1>Fixtures</h1><p>Proposed three-day schedule. Dates and venue can be confirmed later.</p></div></div>
+    <div id="fixturesList" class="fixture-list"></div>
+  </section>
+
+  <section id="view-points" class="view">
+    <div class="section-head"><div><span class="eyebrow">GROUP STAGE</span><h1>Points Table</h1><p>Win = 2 points. Tie / No Result = 1 point.</p></div></div>
+    <div class="grid two"><div class="panel"><h3>Group A</h3><div id="pointsA"></div></div><div class="panel"><h3>Group B</h3><div id="pointsB"></div></div></div>
+    <p class="hint">The demo version displays the tournament structure. Automatic points and net run rate calculations will be connected to verified completed match scorecards in the production release.</p>
+  </section>
+
+  <section id="view-settings" class="view">
+    <div class="section-head"><div><span class="eyebrow">SYSTEM CONFIGURATION</span><h1>Settings</h1><p>League identity, venue and live-sync configuration.</p></div></div>
+    <div class="panel form-grid">
+      <label>League name<input id="leagueName" value="Qasim Shaheed T10 League 2027"></label>
+      <label>Venue<input id="venueInput" value="Rawalpindi · To be confirmed"></label>
+      <label>Overs per innings<input id="oversInput" type="number" min="1" max="20" value="10"></label>
+      <label>Season<input id="seasonInput" value="Season 02"></label>
+      <div class="full"><button id="saveSettingsBtn" class="primary">Save Settings</button></div>
+    </div>
+    <div class="panel"><h3>Access & Live Sync</h3><p class="muted">Public visitors can view published scores without signing in. Only approved Admin and Scorer accounts can open the Scorer Desk. Firestore security rules enforce these permissions on the server.</p><div class="sync-status" id="syncDetails">Local browser storage active. No cloud database connected.</div><p class="hint">Do not use Local Demo mode as the official public scoring service. Configure Firebase Authentication and deploy the supplied Firestore rules before the event.</p></div>
+  </section>
+</main>
+<footer>QASIM SHAHEED T10 LEAGUE 2027 <span>·</span> UNOFFICIAL DEVELOPMENT PREVIEW</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

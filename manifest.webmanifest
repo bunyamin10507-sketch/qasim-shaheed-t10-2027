@@ -1,0 +1,17 @@
+{
+  "name": "Qasim Shaheed T10 League 2027",
+  "short_name": "QS T10 2027",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f3f6fa",
+  "theme_color": "#10233d",
+  "description": "Official live scoring and tournament centre",
+  "icons": [
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
