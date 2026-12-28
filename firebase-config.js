@@ -1,5 +1,5 @@
 export const firebaseConfig = {
-  apiKey: "PASTE_YOUR_API_KEY_HERE",
+  apiKey: "AIzaSyA2b8sP1oplx1rGjjUUEzx-_Bj9LHHKtlw",
   authDomain: "qasim-shaheed-t10-league-2027.firebaseapp.com",
   projectId: "qasim-shaheed-t10-league-2027",
   storageBucket: "qasim-shaheed-t10-league-2027.firebasestorage.app",
