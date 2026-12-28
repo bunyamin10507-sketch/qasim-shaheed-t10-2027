@@ -1,10 +1,9 @@
-// Add your Firebase Web App config here after creating a Firebase project.
-// Keep this file free of private service-account keys. Web config is not a server secret.
 export const firebaseConfig = {
-  apiKey: "PASTE_FIREBASE_WEB_API_KEY",
-  authDomain: "YOUR_PROJECT.firebaseapp.com",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_PROJECT.appspot.com",
-  messagingSenderId: "YOUR_SENDER_ID",
-  appId: "YOUR_APP_ID"
+  apiKey: "PASTE_YOUR_API_KEY_HERE",
+  authDomain: "qasim-shaheed-t10-league-2027.firebaseapp.com",
+  projectId: "qasim-shaheed-t10-league-2027",
+  storageBucket: "qasim-shaheed-t10-league-2027.firebasestorage.app",
+  messagingSenderId: "807746877627",
+  appId: "1:807746877627:web:e16a0509258795ec6c519e",
+  measurementId: "G-4XB2H16WLE"
 };
